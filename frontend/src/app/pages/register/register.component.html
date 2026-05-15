@@ -1,0 +1,16 @@
+<div class="card">
+  <h1>Create account</h1>
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <label> Email <input type="email" formControlName="email" /> </label>
+    <label> Password <input type="password" formControlName="password" /> </label>
+    <label> First name <input formControlName="firstName" /> </label>
+    <label> Last name <input formControlName="lastName" /> </label>
+    <label> Phone <input formControlName="phone" /> </label>
+    <label> Job title <input formControlName="jobTitle" /> </label>
+    @if (error) {
+      <p class="error">{{ error }}</p>
+    }
+    <button type="submit" [disabled]="form.invalid">Register</button>
+  </form>
+  <p class="muted"><a routerLink="/login">Back to login</a></p>
+</div>

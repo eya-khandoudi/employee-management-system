@@ -1,0 +1,12 @@
+@import '../employees/employees.component.scss';
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.grow {
+  flex: 1 1 200px;
+}

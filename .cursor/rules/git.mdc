@@ -1,0 +1,6 @@
+---
+description: Git commit rules for this project
+alwaysApply: true
+---
+
+Never add `Co-authored-by: Cursor`, `Made-with: Cursor`, or any Cursor attribution to git commits, PRs, or messages.

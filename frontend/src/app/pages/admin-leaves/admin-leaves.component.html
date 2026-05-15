@@ -1,0 +1,47 @@
+<div class="page">
+  <h1>Leave approvals</h1>
+
+  <div class="panel row" [formGroup]="filters">
+    <select formControlName="status">
+      <option value="">All</option>
+      <option value="PENDING">Pending</option>
+      <option value="APPROVED">Approved</option>
+      <option value="REJECTED">Rejected</option>
+    </select>
+    <button type="button" (click)="filters.patchValue({ page: 0 }); load()">Apply</button>
+  </div>
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  @if (page) {
+    <table>
+      <thead>
+        <tr>
+          <th>Employee</th>
+          <th>Dates</th>
+          <th>Status</th>
+          <th>Reason</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (r of page.content; track r.id) {
+          <tr>
+            <td>{{ r.employeeName }}</td>
+            <td>{{ r.startDate }} → {{ r.endDate }}</td>
+            <td>{{ r.status }}</td>
+            <td>{{ r.reason }}</td>
+            <td class="actions">
+              @if (r.status === 'PENDING') {
+                <button type="button" (click)="approve(r.id)">Approve</button>
+                <button type="button" class="danger" (click)="reject(r.id)">Reject</button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

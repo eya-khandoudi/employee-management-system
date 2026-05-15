@@ -1,0 +1,26 @@
+<header class="top">
+  <div class="brand">Employee Management</div>
+  @if (auth.isLoggedIn) {
+    <nav class="nav">
+      <a routerLink="/home">Home</a>
+      @if (auth.isAdmin) {
+        <a routerLink="/dashboard">Dashboard</a>
+        <a routerLink="/employees">Employees</a>
+        <a routerLink="/departments">Departments</a>
+        <a routerLink="/admin/leaves">Leaves</a>
+      } @else {
+        <a routerLink="/profile">Profile</a>
+        <a routerLink="/my-leaves">My leaves</a>
+      }
+      <button type="button" class="ghost" (click)="logout()">Logout</button>
+    </nav>
+  } @else {
+    <nav class="nav">
+      <a routerLink="/login">Login</a>
+      <a routerLink="/register">Register</a>
+    </nav>
+  }
+</header>
+<main>
+  <router-outlet />
+</main>

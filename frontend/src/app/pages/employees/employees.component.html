@@ -1,0 +1,73 @@
+﻿<div class="page">
+  <h1>Employees</h1>
+
+  <section class="panel">
+    <h2>Search</h2>
+    <div class="row" [formGroup]="filters">
+      <input placeholder="Search" formControlName="search" />
+      <select formControlName="departmentId">
+        <option [ngValue]="null">All departments</option>
+        @for (d of departments; track d.id) {
+          <option [ngValue]="d.id">{{ d.name }}</option>
+        }
+      </select>
+      <button type="button" (click)="filters.patchValue({ page: 0 }); load()">Apply</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Add employee</h2>
+    <form [formGroup]="createForm" (ngSubmit)="create()" class="form-grid">
+      <input placeholder="First name" formControlName="firstName" />
+      <input placeholder="Last name" formControlName="lastName" />
+      <input placeholder="Work email" formControlName="workEmail" />
+      <input placeholder="Phone" formControlName="phone" />
+      <input placeholder="Job title" formControlName="jobTitle" />
+      <input type="date" formControlName="hireDate" />
+      <select formControlName="departmentId">
+        <option [ngValue]="null">No department</option>
+        @for (d of departments; track d.id) {
+          <option [ngValue]="d.id">{{ d.name }}</option>
+        }
+      </select>
+      <input placeholder="Login email (optional)" formControlName="accountEmail" />
+      <input type="password" placeholder="Login password (optional)" formControlName="accountPassword" />
+      <button type="submit" [disabled]="createForm.invalid || creating">{{ creating ? 'Saving...' : 'Save' }}</button>
+    </form>
+  </section>
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  @if (page) {
+    <div class="pager">
+      <button type="button" (click)="prev()" [disabled]="page.number <= 0">Previous</button>
+      <span>Page {{ page.number + 1 }} / {{ lastPage() }}</span>
+      <button type="button" (click)="next()" [disabled]="(page.number + 1) * page.size >= page.totalElements">Next</button>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Department</th>
+          <th>Job</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (e of page.content; track e.id) {
+          <tr>
+            <td>{{ e.firstName }} {{ e.lastName }}</td>
+            <td>{{ e.workEmail }}</td>
+            <td>{{ e.departmentName }}</td>
+            <td>{{ e.jobTitle }}</td>
+            <td><button type="button" class="danger" (click)="delete(e.id)">Delete</button></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
+

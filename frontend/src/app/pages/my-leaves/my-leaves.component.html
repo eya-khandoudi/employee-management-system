@@ -1,0 +1,38 @@
+<div class="page">
+  <h1>My leave requests</h1>
+
+  <section class="panel">
+    <h2>New request</h2>
+    <form [formGroup]="form" (ngSubmit)="submit()" class="row">
+      <label> Start <input type="date" formControlName="startDate" /> </label>
+      <label> End <input type="date" formControlName="endDate" /> </label>
+      <label class="grow"> Reason <input formControlName="reason" /> </label>
+      <button type="submit" [disabled]="form.invalid">Submit</button>
+    </form>
+  </section>
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  <table>
+    <thead>
+      <tr>
+        <th>Dates</th>
+        <th>Status</th>
+        <th>Reason</th>
+        <th>Admin note</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (r of list; track r.id) {
+        <tr>
+          <td>{{ r.startDate }} → {{ r.endDate }}</td>
+          <td>{{ r.status }}</td>
+          <td>{{ r.reason }}</td>
+          <td>{{ r.adminComment }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

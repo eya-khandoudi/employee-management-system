@@ -1,0 +1,29 @@
+<div class="page">
+  <h1>My profile</h1>
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  @if (profile) {
+    @if (profile.profileImageUrl) {
+      <img [src]="apiUrl + profile.profileImageUrl" alt="Profile" class="avatar" />
+    }
+
+    <p class="muted">Department: {{ profile.departmentName ?? '—' }}</p>
+    <p class="muted">Work email: {{ profile.workEmail ?? '—' }}</p>
+
+    <form [formGroup]="form" (ngSubmit)="save()" class="panel">
+      <label> First name <input formControlName="firstName" /> </label>
+      <label> Last name <input formControlName="lastName" /> </label>
+      <label> Phone <input formControlName="phone" /> </label>
+      <label> Job title <input formControlName="jobTitle" /> </label>
+      <button type="submit" [disabled]="form.invalid">Save</button>
+    </form>
+
+    <div class="panel">
+      <h2>Profile picture</h2>
+      <input type="file" accept="image/*" (change)="upload($event)" />
+    </div>
+  }
+</div>
