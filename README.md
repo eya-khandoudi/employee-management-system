@@ -109,13 +109,21 @@ Profile images are stored under `uploads/` and served at `/uploads/**`.
 
 ## Project structure
 
+See **[ARCHITECTURE.md](ARCHITECTURE.md)** for the full SOLID layout.
+
 ```
 employeemanager/
-├── src/                 # Spring Boot API
-├── frontend/            # Angular app
-├── scripts/             # Screenshot helper
-├── docs/screenshots/    # README captures
-└── .env.example         # Template for local config
+├── src/main/java/.../
+│   ├── domain/              # Entities & enums
+│   ├── application/         # Service interfaces & use cases
+│   ├── infrastructure/      # JPA, security, storage, config
+│   └── presentation/        # REST controllers, DTOs, mappers
+├── frontend/src/app/
+│   ├── core/                # Auth, guards, interceptors
+│   └── features/            # auth, dashboard, employees, …
+├── scripts/
+├── docs/screenshots/
+└── .env.example
 ```
 
 ## Author

@@ -2,7 +2,7 @@
   <div class="brand">Employee Management</div>
   @if (auth.isLoggedIn) {
     <nav class="nav">
-      <a routerLink="/home">Home</a>
+
       @if (auth.isAdmin) {
         <a routerLink="/dashboard">Dashboard</a>
         <a routerLink="/employees">Employees</a>

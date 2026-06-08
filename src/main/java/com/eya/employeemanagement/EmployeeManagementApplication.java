@@ -1,6 +1,6 @@
 package com.eya.employeemanagement;
 
-import com.eya.employeemanagement.config.DotenvLoader;
+import com.eya.employeemanagement.infrastructure.config.DotenvLoader;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 

@@ -3,12 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { Observable, tap } from 'rxjs';
 import { environment } from '../../../environments/environment';
-
-export interface AuthResponse {
-  token: string;
-  email: string;
-  role: string;
-}
+import { AuthResponse, LoginRequest, RegisterRequest } from '../../features/auth/auth.models';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -38,20 +33,13 @@ export class AuthService {
     return this.role === 'ADMIN';
   }
 
-  login(body: { email: string; password: string }): Observable<AuthResponse> {
+  login(body: LoginRequest): Observable<AuthResponse> {
     return this.http
       .post<AuthResponse>(`${environment.apiUrl}/api/auth/login`, body)
       .pipe(tap((r) => this.setSession(r)));
   }
 
-  register(body: {
-    email: string;
-    password: string;
-    firstName: string;
-    lastName: string;
-    phone?: string;
-    jobTitle?: string;
-  }): Observable<AuthResponse> {
+  register(body: RegisterRequest): Observable<AuthResponse> {
     return this.http
       .post<AuthResponse>(`${environment.apiUrl}/api/auth/register`, body)
       .pipe(tap((r) => this.setSession(r)));
